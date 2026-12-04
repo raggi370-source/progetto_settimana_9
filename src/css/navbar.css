@@ -81,7 +81,10 @@
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.navbar-right input::placeholder { color: #aaa; }
+.navbar-right input::placeholder {
+    color: #aaa;
+}
+
 .navbar-right input:focus {
     border-color: #e5e5e5;
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
@@ -105,26 +108,87 @@
     border: 0;
 }
 
-.nav-icon svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.nav-icon.profile svg { stroke: none; }
-.nav-icon:hover { color: #fff; }
+.nav-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-icon.profile svg {
+    stroke: none;
+}
+
+.nav-icon:hover {
+    color: #fff;
+}
 
 @media (max-width: 900px) {
-    .netflix-navbar { padding-inline: 20px; }
-    .navbar-inner { flex-wrap: wrap; gap: 12px 20px; padding-block: 14px; }
-    .navbar-links { order: 3; width: 100%; overflow-x: auto; padding: 4px 0 2px; scrollbar-width: none; }
-    .navbar-links::-webkit-scrollbar { display: none; }
-    .navbar-right { gap: 12px; }
-    .navbar-kids { display: none; }
+    .netflix-navbar {
+        padding-inline: 20px;
+    }
+
+    .navbar-inner {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding-block: 14px;
+    }
+
+    .navbar-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 4px 0 2px;
+        scrollbar-width: none;
+    }
+
+    .navbar-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 12px;
+    }
+
+    .navbar-kids {
+        display: none;
+    }
 }
 
 @media (max-width: 520px) {
-    .netflix-navbar { padding-inline: 14px; }
-    .navbar-inner { gap: 10px 12px; }
-    .netflix-logo img { height: 24px; }
-    .navbar-right { gap: 7px; }
-    .navbar-right input { width: min(42vw, 170px); height: 36px; }
-    .navbar-links { gap: 18px; }
-    .navbar-links a { font-size: 0.8rem; }
-    .nav-icon { width: 30px; }
+    .netflix-navbar {
+        padding-inline: 14px;
+    }
+
+    .navbar-inner {
+        gap: 10px 12px;
+    }
+
+    .netflix-logo img {
+        height: 24px;
+    }
+
+    .navbar-right {
+        gap: 7px;
+    }
+
+    .navbar-right input {
+        width: min(42vw, 170px);
+        height: 36px;
+    }
+
+    .navbar-links {
+        gap: 18px;
+    }
+
+    .navbar-links a {
+        font-size: 0.8rem;
+    }
+
+    .nav-icon {
+        width: 30px;
+    }
 }

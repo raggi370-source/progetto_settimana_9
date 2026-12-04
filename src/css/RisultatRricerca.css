@@ -18,7 +18,12 @@
     letter-spacing: -0.02em;
 }
 
-.nessun-film-logo { display: block; width: min(180px, 42vw); height: auto; object-fit: contain; }
+.nessun-film-logo {
+    display: block;
+    width: min(180px, 42vw);
+    height: auto;
+    object-fit: contain;
+}
 
 .risultati-ricerca {
     min-height: 60vh;

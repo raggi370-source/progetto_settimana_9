@@ -7,7 +7,10 @@
     box-sizing: border-box;
 }
 
-.footer-container { width: min(100%, 980px); margin: 0 auto; }
+.footer-container {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
 
 .footer-socials {
     display: flex;
@@ -17,8 +20,15 @@
     font-size: 1.25rem;
 }
 
-.footer-socials i { cursor: pointer; transition: color 160ms ease, transform 160ms ease; }
-.footer-socials i:hover { color: #fff; transform: translateY(-2px); }
+.footer-socials i {
+    cursor: pointer;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.footer-socials i:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
 
 .footer-links-grid {
     display: grid;
@@ -27,9 +37,24 @@
     margin-bottom: 28px;
 }
 
-.footer-col { display: flex; flex-direction: column; gap: 13px; }
-.footer-col a { color: #929292; font-size: 0.82rem; line-height: 1.4; text-decoration: none; transition: color 160ms ease; }
-.footer-col a:hover { color: #fff; text-decoration: underline; }
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-col a {
+    color: #929292;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.footer-col a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
 
 .service-code-btn {
     min-height: 34px;
@@ -44,15 +69,34 @@
     transition: color 160ms ease, border-color 160ms ease;
 }
 
-.service-code-btn:hover { color: #fff; border-color: #ddd; }
-.footer-copyright { margin: 0; color: #686868; font-size: 0.72rem; }
+.service-code-btn:hover {
+    color: #fff;
+    border-color: #ddd;
+}
+
+.footer-copyright {
+    margin: 0;
+    color: #686868;
+    font-size: 0.72rem;
+}
 
 @media (max-width: 760px) {
-    .footer-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+    .footer-links-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 18px;
+    }
 }
 
 @media (max-width: 420px) {
-    .netflix-footer { padding-inline: 16px; }
-    .footer-links-grid { gap: 20px 12px; }
-    .footer-col a { font-size: 0.76rem; }
+    .netflix-footer {
+        padding-inline: 16px;
+    }
+
+    .footer-links-grid {
+        gap: 20px 12px;
+    }
+
+    .footer-col a {
+        font-size: 0.76rem;
+    }
 }
