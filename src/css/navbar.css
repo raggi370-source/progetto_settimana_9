@@ -1,0 +1,113 @@
+.netflix-navbar {
+  width: 100%;
+  height: 80px;
+  padding: 0 24px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  background: #201e1e;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.netflix-logo {
+  flex: none;
+  color: #e50914;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.netflix-logo span {
+  color: #e50914;
+  font: 800 23px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: -1.3px;
+}
+
+.netflix-logo img {
+  display: block;
+  max-width: 110px;
+  max-height: 30px;
+  object-fit: contain;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  white-space: nowrap;
+}
+
+.navbar-links a {
+  color: #aaa;
+  font: 600 13px/1 Arial, Helvetica, sans-serif;
+  text-decoration: none;
+}
+
+.navbar-links a:hover,
+.navbar-links a.selected {
+  color: #fff;
+}
+
+.navbar-right {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #fff;
+}
+
+.navbar-right input {
+  width: 180px;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #555d60;
+  border-radius: 4px;
+  outline: none;
+  background: #222629;
+  color: #fff;
+  font: 12px Arial, Helvetica, sans-serif;
+}
+
+.navbar-right input::placeholder { color: #c1c1c1; }
+.navbar-right input:focus { border-color: #eee; }
+.navbar-kids { font: 600 12px Arial, Helvetica, sans-serif; white-space: nowrap; }
+.nav-icon {
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: #eee;
+  cursor: pointer;
+}
+.nav-icon svg { width: 19px; height: 19px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nav-icon.profile svg { stroke: none; }
+
+@media (max-width: 760px) {
+  .netflix-navbar { height: auto; min-height: 62px; padding: 0 16px; }
+  .navbar-inner { min-height: 62px; flex-wrap: wrap; gap: 14px 20px; }
+  .navbar-links { order: 3; width: 100%; overflow-x: auto; padding-bottom: 12px; gap: 17px; }
+  .navbar-right { gap: 12px; }
+  .navbar-right input { width: 155px; }
+  .navbar-kids { display: none; }
+}
+
+@media (max-width: 480px) {
+  .navbar-inner { gap: 12px; }
+  .navbar-right input { width: 36px; }
+  .navbar-right input:focus { width: 140px; }
+  .navbar-links a { font-size: 12px; }
+}

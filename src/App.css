@@ -1,0 +1,413 @@
+/* ====== Righe di film ====== */
+.movies-page {
+  --gap: 8px;
+  background: #141414;
+  color: #fff;
+  padding: 16px 2%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.movie-row {
+  margin-bottom: 24px;
+}
+
+.movie-row h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Una sola riga, le colonne sono affiancate */
+.movie-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 42%; /* mobile: ~2.4 locandine, si scorre col dito */
+  gap: var(--gap);
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.movie-list img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.movie-list img:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+.movie-list::-webkit-scrollbar { height: 6px; }
+.movie-list::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+.movie-list::-webkit-scrollbar-track { background: transparent; }
+
+/* Tablet */
+@media (min-width: 768px) {
+  .movies-page { --gap: 10px; padding: 20px 3%; }
+  .movie-row h3 { font-size: 1.15rem; }
+  .movie-list { grid-auto-columns: calc((100% - 3 * var(--gap)) / 4); } /* 4 visibili */
+}
+
+/* Desktop: 6 affiancate come nello screenshot */
+@media (min-width: 1200px) {
+  .movies-page { --gap: 8px; padding: 24px 2%; }
+  .movie-row h3 { font-size: 1.3rem; }
+  .movie-list {
+    grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+    overflow-x: visible;
+  }
+}
+
+/* ====== Modale ====== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #212529;
+  color: #dee2e6;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #373b3e;
+  border-radius: 8px;
+  padding: 16px 20px 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #adb5bd;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-box form { display: flex; flex-direction: column; }
+
+.modal-box label {
+  font-size: 0.85rem;
+  margin: 8px 0 4px;
+}
+
+.modal-box input,
+.modal-box select {
+  background: #2b3035;
+  color: #fff;
+  border: 1px solid #495057;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+
+.btn-invia {
+  align-self: flex-start;
+  margin-top: 12px;
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.modal-alert {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.modal-alert.ok { background: #051b11; border: 1px solid #0f5132; color: #75b798; }
+.modal-alert.errore { background: #2c0b0e; border: 1px solid #842029; color: #ea868f; }
+
+.modal-info { margin: 14px 0 0; color: #adb5bd; }
+
+.modal-comments {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 1px solid #373b3e;
+  border-radius: 6px;
+}
+
+.modal-comments li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.modal-comments li + li { border-top: 1px solid #373b3e; }
+
+.badge-rate {
+  background: #ffc107;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.comment-text { flex: 1; word-break: break-word; }
+
+.btn-elimina {
+  background: none;
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.btn-elimina:hover { background: #dc3545; color: #fff; }
+
+
+/* Loader */
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 4px solid #333;
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 16px 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Errore e stato vuoto nelle righe */
+.row-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #2c0b0e;
+  border: 1px solid #842029;
+  color: #ea868f;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+.row-error button,
+.btn-retry {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.btn-retry { margin-left: 8px; }
+.row-empty { color: #adb5bd; }
+
+
+
+/* ====== Hero / Carosello ====== */
+.hero {
+  position: relative;
+  margin: 16px 2%;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+
+.hero-stato {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+.hero-slide.attiva {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -6px;
+  background-size: cover;
+  background-position: center 20%;
+  filter: blur(3px) brightness(0.7);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.1) 100%);
+}
+
+.hero-logo {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  color: #e50914;
+  font-size: 1.8rem;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.hero-testo {
+  position: relative;
+  z-index: 2;
+  max-width: 62%;
+  padding: 0 20px 44px;
+  color: #fff;
+}
+
+.hero-testo h2 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hero-meta {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #d2d2d2;
+}
+
+.hero-trama {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-bottoni { display: flex; gap: 10px; }
+
+.btn-play,
+.btn-info {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-play { background: #fff; color: #000; }
+.btn-info { background: rgba(109, 109, 110, 0.7); color: #fff; }
+.btn-play:hover { background: #ddd; }
+.btn-info:hover { background: rgba(109, 109, 110, 0.5); }
+
+
+/* Pallini di navigazione */
+.hero-dots {
+  position: absolute;
+  z-index: 3;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.hero-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+.hero-dots button.attivo {
+  width: 22px;
+  border-radius: 4px;
+  background: #e50914;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .hero { height: 400px; margin: 20px 3%; }
+  .hero-testo { max-width: 55%; padding: 0 32px 52px; }
+  .hero-testo h2 { font-size: 2.2rem; }
+  .hero-trama { font-size: 0.95rem; }
+  
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .hero { height: 500px; margin: 24px 2%; }
+  .hero-testo { max-width: 50%; padding: 0 48px 64px; }
+  .hero-testo h2 { font-size: 3rem; }
+  .hero-meta { font-size: 0.95rem; }
+  .hero-trama { font-size: 1.05rem; }
+}
+
+/* Frecce */
+.hero-freccia {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 56px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s, background 0.25s;
+}
+.hero-freccia.sinistra { left: 10px; }
+.hero-freccia.destra { right: 10px; }
+.hero-freccia:hover { background: rgba(229, 9, 20, 0.85); }
+.hero:hover .hero-freccia { opacity: 1; }
+
+/* Su touch non c'è hover: frecce sempre visibili */
+@media (hover: none) {
+  .hero-freccia { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .hero-testo { max-width: 70%; padding: 0 32px 52px; }
+}
+@media (min-width: 1200px) {
+  .hero-testo { max-width: 60%; padding: 0 48px 64px; }
+}

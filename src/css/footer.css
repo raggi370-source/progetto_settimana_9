@@ -1,0 +1,83 @@
+.netflix-footer {
+  background-color: #141414;
+  color: #808080;
+  padding: 60px 20px 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-container {
+  max-width: 900px;
+  margin: 0 auto; /* Centra tutto il blocco come nella foto */
+}
+
+/* Icone Social */
+.footer-socials {
+  display: flex;
+  gap: 20px;
+  font-size: 20px;
+  color: #808080;
+  margin-bottom: 20px;
+}
+
+.footer-socials i {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.footer-socials i:hover {
+  color: #ffffff;
+}
+
+/* Griglia a 4 colonne */
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col a {
+  color: #808080;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+/* Bottone Service Code */
+.service-code-btn {
+  background-color: transparent;
+  color: #808080;
+  border: 1px solid #808080;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.service-code-btn:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Copyright */
+.footer-copyright {
+  font-size: 11px;
+  margin: 0;
+}
+
+/* Adattamento per schermi piccoli (mobile) */
+@media (max-width: 600px) {
+  .footer-links-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

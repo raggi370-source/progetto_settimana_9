@@ -1,0 +1,56 @@
+.genres-select {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.genres-select option {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+.spazio_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #141414;
+  color: #ffffff;
+  padding: 15px 35px;
+}
+
+.spazio_header h2 {
+  margin: 0;
+  margin-right: 25px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.genres-select {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 5px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.heder-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sinistra_header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}

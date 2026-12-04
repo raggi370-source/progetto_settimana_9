@@ -1,0 +1,104 @@
+.catalogo-film {
+    width: 100%;
+    padding: 26px 24px;
+    color: #f5f5f1;
+}
+
+.catalogo-titolo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.catalogo-titolo h1 {
+    margin: 0;
+    color: #f5f5f1;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.catalogo-titolo form {
+    margin-left: auto;
+}
+
+.catalogo-titolo input {
+    width: 230px;
+    padding: 9px 11px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #222;
+    color: #fff;
+}
+
+.catalogo-film h2 {
+    margin: 0 0 10px;
+    color: #f5f5f1;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.messaggio-film {
+    color: #bbb;
+}
+
+.schede-film {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.scheda-film {
+    min-width: 0;
+    overflow: hidden;
+    background: #202020;
+}
+
+.scheda-film img,
+.locandina-mancante {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: #292929;
+}
+
+.locandina-mancante {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    color: #aaa;
+    text-align: center;
+}
+
+.scheda-film h3 {
+    margin: 9px 9px 3px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.scheda-film p {
+    margin: 0 9px 10px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .schede-film {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .catalogo-film {
+        padding: 20px 14px;
+    }
+
+    .schede-film {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalogo-titolo input {
+        width: 170px;
+    }
+}
