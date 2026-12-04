@@ -146,4 +146,4 @@ function CommentModal({ film, onClose }) {
     );
 
 }
-    export default CommentModal;
+export default CommentModal;

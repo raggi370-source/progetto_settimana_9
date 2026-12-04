@@ -42,7 +42,7 @@ export async function cercaFilm(titolo) {
   const data = await response.json();
 
   if (data.Response === 'False') {
-    if (data.Error === 'Movie not found!') return [];
+    if (data.Error === 'Movie not found!' || data.Error === 'Too many results.') return [];
     throw new Error(data.Error || 'Errore nel caricamento dei film.');
   }
 
