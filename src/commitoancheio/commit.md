@@ -33,3 +33,9 @@ La barra di ricerca aggiorna i risultati mentre l’utente digita e mostra i fil
 <img src="../imagg/ricerca.jpg" alt="Risultati della ricerca" width="600">
 
 <img src="../imagg/ricercanone.jpg" alt="Nessun film trovato" width="600">
+
+
+# EXTRA 
+- Loder
+- Gestione Errori 
+- Carusel
