@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { cercaFilm, dettagliFilm } from './api';
 import CommentModal from './CommentModal';
 import logoN from '../imagg/1280px-Netflix_2016_N_logo.svg.png';
+import "../css/carusel.css"
 
 const SAGHE = ['Harry Potter', 'Avengers', 'Star Wars', 'Lord of the Rings'];
 const QUANTI = 6;          // quanti film entrano nel carosello

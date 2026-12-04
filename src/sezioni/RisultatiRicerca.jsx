@@ -2,75 +2,51 @@ import { useEffect, useMemo, useState } from 'react';
 import { cercaFilm } from './api';
 import CommentModal from './CommentModal';
 import logoGrande from '../imagg/logo_intero1280px-Netflix.svg.png';
+import "../css/RisultatRricerca.css"
 
 const QUANTI = 6;
 const RITARDO = 300;
-const MIN_REMOTO = 3; // OMDb vuole almeno 3 lettere
-const ARCHIVIO = [
-    'Harry Potter',
-    'Avengers',
-    'Star Wars',
-    'Lord of the Rings',
-    'Batman',
-    'Spider-Man',
-    'Matrix',
-    'Toy Story',
-    'Jurassic',
-    'Fast',
-];
+const MIN_CARATTERI = 2;
 
-const filtraPerInizio = (film, valore) => {
-    const v = valore.trim().toLowerCase();
-    return v ? film.filter((f) => f.Title.toLowerCase().startsWith(v)) : [];
-};
-
-const unici = (lista) => [...new Map(lista.map((f) => [f.imdbID, f])).values()];
+const unici = (lista) =>
+    [...new Map(lista.map((film) => [film.imdbID, film])).values()];
 
 function RisultatiRicerca({ valore }) {
-    const [archivio, setArchivio] = useState([]);
-    const [archivioPronto, setArchivioPronto] = useState(false);
-    const [remoti, setRemoti] = useState([]);
+    const [film, setFilm] = useState([]);
     const [ultimoCercato, setUltimoCercato] = useState('');
     const [errore, setErrore] = useState(null);
     const [selezionato, setSelezionato] = useState(null);
 
     const testo = valore.trim();
-    const ricercaRemota = testo.length >= MIN_REMOTO;
+    const ricercaAttiva = testo.length >= MIN_CARATTERI;
 
-    // Archivio locale: caricato una sola volta
     useEffect(() => {
-        let annullato = false;
-        Promise.allSettled(ARCHIVIO.map((s) => cercaFilm(s))).then((res) => {
-            if (annullato) return;
-            const tutti = res.filter((r) => r.status === 'fulfilled').flatMap((r) => r.value);
-            setArchivio(unici(tutti));
-            setArchivioPronto(true);
-        });
-        return () => {
-            annullato = true;
-        };
-    }, []);
-
-    // Ricerca su OMDb da 3 lettere (con debounce)
-    useEffect(() => {
-        if (!ricercaRemota) {
-            setRemoti([]);
+        if (!ricercaAttiva) {
+            setFilm([]);
             setErrore(null);
+            setUltimoCercato('');
             return;
         }
 
         let annullato = false;
+
         const timer = setTimeout(async () => {
             try {
-                const trovati = await cercaFilm(testo);
+                const risultatiApi = await cercaFilm(testo);
+
                 if (!annullato) {
-                    setRemoti(filtraPerInizio(trovati, testo));
+                    setFilm(Array.isArray(risultatiApi) ? risultatiApi : []);
                     setErrore(null);
                 }
             } catch (err) {
-                if (!annullato) setErrore(err.message);
+                if (!annullato) {
+                    setFilm([]);
+                    setErrore(err.message || 'Impossibile completare la ricerca.');
+                }
             } finally {
-                if (!annullato) setUltimoCercato(testo);
+                if (!annullato) {
+                    setUltimoCercato(testo);
+                }
             }
         }, RITARDO);
 
@@ -78,24 +54,33 @@ function RisultatiRicerca({ valore }) {
             annullato = true;
             clearTimeout(timer);
         };
-    }, [testo, ricercaRemota]);
+    }, [testo, ricercaAttiva]);
 
-    // Array finale: massimo 6 film che iniziano con il testo scritto
     const risultati = useMemo(
-        () => unici([...remoti, ...filtraPerInizio(archivio, testo)]).slice(0, QUANTI),
-        [remoti, archivio, testo]
+        () => unici(film).slice(0, QUANTI),
+        [film]
     );
 
     if (!testo) return null;
 
-    const inAttesa = ricercaRemota ? ultimoCercato !== testo : !archivioPronto;
-    const nessunRisultato = !inAttesa && !errore && risultati.length === 0;
+    const inAttesa =
+        ricercaAttiva && ultimoCercato !== testo;
+
+    const nessunRisultato =
+        ricercaAttiva &&
+        !inAttesa &&
+        !errore &&
+        risultati.length === 0;
 
     if (nessunRisultato) {
         return (
             <div className="nessun-film" role="status">
                 <p>Nessun film trovato</p>
-                <img src={logoGrande} alt="Netflix" className="nessun-film-logo" />
+                <img
+                    src={logoGrande}
+                    alt="Netflix"
+                    className="nessun-film-logo"
+                />
             </div>
         );
     }
@@ -103,10 +88,13 @@ function RisultatiRicerca({ valore }) {
     return (
         <div className="movies-page risultati-ricerca">
             <section className="movie-row">
-                <h3>Risultati per "{testo}"</h3>
+                <h3>Risultati per “{testo}”</h3>
 
-                {inAttesa && risultati.length === 0 && (
-                    <div className="loader" aria-label="Ricerca in corso" />
+                {inAttesa && (
+                    <div
+                        className="loader"
+                        aria-label="Ricerca in corso"
+                    />
                 )}
 
                 {errore && (
@@ -116,21 +104,26 @@ function RisultatiRicerca({ valore }) {
                 )}
 
                 <div className="movie-list">
-                    {risultati.map((f) => (
+                    {risultati.map((film) => (
                         <img
-                            key={f.imdbID}
-                            src={f.Poster}
-                            alt={f.Title}
-                            title={`${f.Title} (${f.Year})`}
-                            onClick={() => setSelezionato(f)}
-                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                            key={film.imdbID}
+                            src={film.Poster}
+                            alt={film.Title}
+                            title={`${film.Title} (${film.Year})`}
+                            onClick={() => setSelezionato(film)}
+                            onError={(event) => {
+                                event.currentTarget.style.display = 'none';
+                            }}
                         />
                     ))}
                 </div>
             </section>
 
             {selezionato && (
-                <CommentModal film={selezionato} onClose={() => setSelezionato(null)} />
+                <CommentModal
+                    film={selezionato}
+                    onClose={() => setSelezionato(null)}
+                />
             )}
         </div>
     );

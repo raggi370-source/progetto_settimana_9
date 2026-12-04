@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getCommenti, inviaCommento, eliminaCommento } from './api';
-
+import "../css/modale.css"
 function CommentModal({ film, onClose }) {
     const [commenti, setCommenti] = useState([]);
     const [testo, setTesto] = useState('');
