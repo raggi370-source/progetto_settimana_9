@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { cercaFilm, dettagliFilm } from './api';
 import CommentModal from './CommentModal';
+import logoN from '../imagg/1280px-Netflix_2016_N_logo.svg.png';
 
 const SAGHE = ['Harry Potter', 'Avengers', 'Star Wars', 'Lord of the Rings'];
 const QUANTI = 6;          // quanti film entrano nel carosello
@@ -136,7 +137,7 @@ function Carusel() {
                     />
                     <div className="hero-overlay" />
 
-                    <span className="hero-logo">N</span>
+                    <img className="hero-logo" src={logoN} alt="Netflix" />
 
                     <div className="hero-testo">
                         <h2>{f.Title}</h2>

@@ -1,34 +1,38 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import Navbar from './sezioni/navbar'
-import Heder  from './sezioni/heder'
-import Footer from './sezioni/footer'
-import SchedeApp from './sezioni/schedeApi'
+import { useState } from 'react';
+import './App.css';
+import Navbar from './sezioni/navbar';
+import Heder from './sezioni/heder';
+import Footer from './sezioni/footer';
+import Carusel from './sezioni/carusel';
 import MovieRow from './sezioni/MovieRow';
-import Carusel from './sezioni/carusel'
+import RisultatiRicerca from './sezioni/RisultatiRicerca';
 
-console.log('lunghezza token:', import.meta.env.VITE_API_TOKEN?.length);
-
+const SAGHE = ['Harry Potter', 'Avengers', 'Star Wars'];
 
 const App = () => {
+  const [valore, setValore] = useState('');
+  const staCercando = valore.trim().length > 0;
+
   return (
     <div>
-      <Navbar/>
-      <Heder/>
-      <Carusel />
-      <div className="movies-page">
-        <MovieRow titolo="Harry Potter" />
-        <MovieRow titolo="Avengers" />
-        <MovieRow titolo="Star Wars" />
-      </div>
-      
-      <Footer/>
+      <Navbar valore={valore} onCerca={setValore} />
+
+      {staCercando ? (
+        <RisultatiRicerca valore={valore} />
+      ) : (
+        <>
+          <Heder />
+          <Carusel />
+          <div className="movies-page">
+            {SAGHE.map((saga) => (
+              <MovieRow key={saga} titolo={saga} />
+            ))}
+          </div>
+          <Footer />
+        </>
+      )}
     </div>
-  )
-}
-export default App
+  );
+};
 
-
+export default App;
